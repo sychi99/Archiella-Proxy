@@ -9,11 +9,10 @@ const client = upstreamBase.protocol === 'https:' ? https : http;
 
 module.exports = function handler(req, res) {
   const incoming = new URL(req.url || '/', 'http://localhost');
-  const rawPath = incoming.searchParams.get('__path') || '';
   incoming.searchParams.delete('__path');
+  const pathname = incoming.pathname === '/api/proxy' ? '/' : incoming.pathname;
   const qs = incoming.searchParams.toString();
-  const cleanPath = rawPath.replace(/^\/+/, '');
-  const forwardPath = `/${cleanPath}${qs ? `?${qs}` : ''}`;
+  const forwardPath = `${pathname}${qs ? `?${qs}` : ''}`;
   const target = new URL(forwardPath, upstreamBase);
   const headers = { ...req.headers };
   headers.host = upstreamBase.host;
