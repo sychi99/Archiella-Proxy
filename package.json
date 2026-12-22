@@ -1,0 +1,12 @@
+{
+  "name": "portfolio-hub-proxy",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js reverse proxy for connecting is-a.dev to Pterodactyl VPS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

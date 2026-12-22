@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: archiella-portfolio-proxy
+    runtime: node
+    plan: free
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: TARGET_URL
+        value: http://185.181.63.86:27497
