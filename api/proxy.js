@@ -12,7 +12,8 @@ module.exports = function handler(req, res) {
   const rawPath = incoming.searchParams.get('__path') || '';
   incoming.searchParams.delete('__path');
   const qs = incoming.searchParams.toString();
-  const forwardPath = `/${rawPath.replace(/^\/+/, '')}${qs ? `?${qs}` : ''}`;
+  const cleanPath = rawPath.replace(/^\/+/, '');
+  const forwardPath = `/${cleanPath}${qs ? `?${qs}` : ''}`;
   const target = new URL(forwardPath, upstreamBase);
   const headers = { ...req.headers };
   headers.host = upstreamBase.host;
