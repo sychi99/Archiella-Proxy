@@ -1,8 +1,8 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "destination": "/api/proxy"
+      "src": "/(.*)",
+      "dest": "http://185.181.63.86:27497/$1"
     }
   ]
 }
